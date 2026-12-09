@@ -2,6 +2,9 @@
 .DS_Store
 .env
 .env.backup
+/.postman/
+/postman/collections/
+/postman/globals/
 .env.production
 .phpactor.json
 .phpunit.result.cache

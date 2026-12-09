@@ -12,7 +12,9 @@ class SetUserActiveRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()?->hasRole('Administrator') ?? false;
+        $user = $this->user();
+
+        return $user !== null && $user->hasRole('Administrator') && $user->can('manage users');
     }
 
     /**

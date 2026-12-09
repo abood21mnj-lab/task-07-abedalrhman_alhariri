@@ -259,6 +259,83 @@
           }
         },
         {
+          "name": "Create User (Administrator)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Clinic User\",\n  \"email\": \"new-user@example.test\",\n  \"password\": \"Strong-Local-Password-123!\",\n  \"password_confirmation\": \"Strong-Local-Password-123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Administrator with manage users permission. The user is created without a role; assign roles through PUT /users/{user}/roles.",
+            "response": [
+              {
+                "name": "Created",
+                "originalRequest": {
+                  "method": "POST",
+                  "url": "{{base_url}}/users"
+                },
+                "status": "Created",
+                "code": 201,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"data\": {\n    \"id\": 12,\n    \"name\": \"New Clinic User\",\n    \"email\": \"new-user@example.test\",\n    \"roles\": [],\n    \"permissions\": []\n  }\n}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Show User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "{{user_id}}"
+              ]
+            },
+            "description": "Requires the manage users permission. Returns 404 when the user ID does not exist and never includes password fields."
+          }
+        },
+        {
           "name": "Update My Profile",
           "request": {
             "method": "PATCH",

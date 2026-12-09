@@ -31,6 +31,8 @@ Route::get('dentists/{dentist}/availability', [AvailabilityController::class, 's
 
 Route::middleware(['auth:api', 'active'])->group(function (): void {
     Route::get('users', [UserController::class, 'index']);
+    Route::post('users', [UserController::class, 'store']);
+    Route::get('users/{user}', [UserController::class, 'show'])->whereNumber('user');
     Route::patch('users/{user}', [UserController::class, 'update'])->whereNumber('user');
     Route::patch('users/{user}/active', [UserController::class, 'setActive'])->whereNumber('user');
     Route::delete('users/{user}', [UserController::class, 'destroy'])->whereNumber('user');
