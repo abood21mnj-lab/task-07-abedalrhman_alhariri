@@ -66,6 +66,7 @@ return [
     */
 
     'timezone' => 'UTC',
+    'clinic_timezone' => env('CLINIC_TIMEZONE', 'UTC'),
 
     /*
     |--------------------------------------------------------------------------
