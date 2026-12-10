@@ -36,3 +36,5 @@ Homestead.yaml
 Thumbs.db
 .env.*
 !.env.example
+.claude/
+.github/
